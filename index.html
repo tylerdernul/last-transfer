@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пересадка под угрозой</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><p>Симулятор ночного транспорта</p><h1>Пересадка под угрозой</h1></header>
+<nav id="presets" aria-label="Готовые сценарии"></nav>
+<div class="layout">
+<section class="controls">
+<h2>Поездка</h2>
+<label>Откуда<select id="from"></select></label>
+<label>Куда<select id="to"></select></label>
+<label>Время выхода<input id="time" type="time" value="23:30" required></label>
+<h2>Изменения расписания</h2>
+<label>Тип сбоя<select id="kind"><option value="delay">Задержать рейс</option><option value="cancel">Отменить рейс</option><option value="closure">Закрыть остановку</option><option value="none">Без сбоя</option></select></label>
+<label id="targetLabel"><span id="targetTitle">Рейс</span><select id="target"></select></label>
+<label id="delayLabel">Задержка <output id="minutes"></output><input id="delay" type="range" min="0" max="25" value="4"></label>
+<label id="holdLabel" class="check"><input id="hold" type="checkbox">Подождать пересадку до 3 минут</label>
+<p id="holdNote"></p>
+</section>
+<section class="mapPanel">
+<div class="mapHeader"><h2>Схема города</h2><span>Вымышленная сеть</span></div>
+<canvas id="map" width="800" height="470" role="img" aria-label="Схема остановок и маршрутов города"></canvas>
+<div id="legend"></div>
+</section>
+</div>
+<section class="results" aria-labelledby="resultsTitle">
+<h2 id="resultsTitle">Сравнение маршрутов</h2>
+<p id="summary" aria-live="polite"></p>
+<div id="timeline"></div>
+<div class="routes"><article id="base"></article><article id="changed"></article></div>
+</section>
+</main>
+<script src="app.js"></script>
+</html>

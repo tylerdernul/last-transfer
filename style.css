@@ -1,0 +1,38 @@
+﻿* { box-sizing:border-box }
+:root { color-scheme:dark; font-family:system-ui,sans-serif; background:#0b141a; color:#e7edf1 }
+body { margin:0 }
+main { width:min(1220px,100%); margin:auto; padding:24px }
+header p { color:#80cbc1; margin:0 0 4px }
+h1 { margin:0 0 16px; font-size:clamp(28px,5vw,51px); letter-spacing:-.04em }
+h2 { font-size:1.15rem; margin:0 0 10px }
+nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
+button,select,input { font:inherit }
+button,select,input[type=time] { padding:8px 10px; border:1px solid #3c6068; background:#16262c; color:inherit; border-radius:7px }
+button { cursor:pointer }
+button[aria-pressed=true], button:hover { border-color:#80cbc1; background:#234344 }
+.layout { display:grid; grid-template-columns: minmax(240px,1fr) 3fr; gap:14px }
+.controls,.mapPanel,.results { border:1px solid #344952; background:#111e26; border-radius:12px; padding:14px }
+.controls h2:not(:first-child) { margin-top:17px }
+label { display:grid; gap:4px; margin:8px 0; color:#bacbd2; font-size:.9rem }
+label[hidden] { display:none }
+select,input[type=time] { width:100% }
+input[type=range] { width:100%; accent-color:#6ad9c4 }
+.check { display:flex; align-items:start; gap:6px; cursor:pointer }
+.mapHeader,#legend { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+.mapHeader span,#holdNote { color:#a0b9c3; font-size:.86rem }
+canvas { display:block; width:100%; background:#0c1921; border-radius:8px }
+#legend { justify-content:flex-start; margin-top:9px; font-size:.85rem }
+.dot { display:inline-block; width:.65em; height:.65em; border-radius:50%; margin-right:5px }
+.results { margin-top:14px }
+#summary { color:#a6e7dc }
+.routes { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+article { padding:12px; border:1px solid #344952; border-radius:8px }
+article h3 { margin:0 }
+article p { color:#bcd1d9; margin:7px 0 }
+article ol { padding-left:22px; margin-bottom:0 }
+article li { margin:7px 0 }
+#timeline { display:grid; gap:6px; margin-bottom:12px }
+.timeRow { display:grid; grid-template-columns:105px 1fr; align-items:center; gap:8px; font-size:.85rem }
+.track { display:flex; height:18px; border-radius:4px; overflow:hidden; background:#26343e }
+@media(max-width:730px) { main { padding:12px } .layout { grid-template-columns:1fr } .mapPanel { grid-row:1 } }
+@media(max-width:460px) { .routes { grid-template-columns:1fr } }
